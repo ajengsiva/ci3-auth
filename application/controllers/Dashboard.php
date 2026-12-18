@@ -14,12 +14,15 @@ class Dashboard extends CI_Controller {
 
         if (!$this->session->userdata('is_logged_in')) {
             redirect('login');
+            exit;
         }
     }
 
     public function index() {
-        $data['nama']  = $this->session->userdata('user_name');
-        $data['email'] = $this->session->userdata('user_email');
-        $this->load->view('dashboard', $data);
-    }
+    $data = [
+        'nama'  => $this->session->userdata('user_name'),
+        'email' => $this->session->userdata('user_email')
+    ];
+    $this->load->view('dashboard', $data);
+}
 }

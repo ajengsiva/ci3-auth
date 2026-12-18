@@ -49,10 +49,21 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller']      = 'auth';
-$route['login']                   = 'auth/login';
-$route['register']                = 'auth/register';
-$route['dashboard']               = 'dashboard';
-$route['logout']                  = 'auth/logout';
-$route['forgot-password']         = 'auth/forgot_password';
-$route['reset-password/(:any)']   = 'auth/reset_password/$1';
+$route['default_controller']              = 'auth';
+$route['404_override']                    = '';
+$route['translate_uri_dashes']            = FALSE;
+
+$route['login']                           = 'auth/login';
+$route['register']                        = 'auth/register';
+$route['dashboard']                       = 'dashboard/index';
+$route['logout']                          = 'auth/logout';
+$route['forgot-password']                 = 'auth/forgot_password';
+$route['reset-password/(:any)']           = 'auth/reset_password/$1';
+
+// Modul Mahasiswa (AJAX + JSON)
+$route['mahasiswa']                       = 'mahasiswa/index';
+$route['mahasiswa/get_mahasiswa']         = 'mahasiswa/get_mahasiswa';
+$route['mahasiswa/get_mahasiswa/(:any)']  = 'mahasiswa/get_mahasiswa/$1';
+$route['mahasiswa/update']                = 'mahasiswa/update';
+$route['mahasiswa/store']                 = 'mahasiswa/store';
+$route['mahasiswa/delete/(:any)']         = 'mahasiswa/delete/$1';
